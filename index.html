@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071018">
+<title>مدير الاسكوتر Pro</title>
+<style>
+:root{--bg:#071018;--card:#101a23;--line:#263746;--text:#f7f9fb;--muted:#9eacb9;--g:#63df37;--p:#a273ff;--r:#ff6262;--b:#49a8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071018,#0d1822);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:16px 12px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;font-size:25px}.brand small{display:block;color:var(--muted);font-size:11px}.icon{width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:#fff;border-radius:14px}.select{max-width:170px;background:var(--card);color:#fff;border:1px solid var(--line);padding:10px;border-radius:12px}
+.hero{margin-top:14px;padding:20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#142331,#0b131b);display:flex;justify-content:space-between;align-items:center}.odo{font-size:48px;font-weight:950}.odo span{font-size:19px;color:var(--muted)}.muted{color:var(--muted);font-size:12px}.scoot{font-size:75px}.btn{border:0;border-radius:13px;padding:11px 15px}.primary{background:var(--g);color:#071008;font-weight:800}.dark{background:#1d2b38;color:#fff}.actions2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.head{display:flex;gap:10px;align-items:center}.ico{font-size:30px}.card h3{margin:0}.remain{font-size:27px;font-weight:900;margin:15px 0 8px}.green{color:var(--g)}.purple{color:var(--p)}.red{color:var(--r)}.bar{height:9px;background:#26323d;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.fg{background:var(--g)}.fp{background:var(--p)}.fr{background:var(--r)}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.stat{text-align:center}.num{font-weight:900;font-size:22px;margin-top:6px}.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}.q{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:16px;padding:12px 4px}.q b{display:block;font-size:24px}.q small{color:var(--muted)}
+.notice{border-radius:13px;padding:11px;margin:7px 0;background:#211b0e;border:1px solid #4a3c1c;color:#ffd66a}.notice.ok{background:#102012;border-color:#264b20;color:#91ed79}.notice.bad{background:#251214;border-color:#512727;color:#ff9999}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #20303c}.row:last-child{border:0}.panel{margin-top:12px}.pill{background:#192630;border-radius:20px;padding:4px 8px;color:var(--muted);font-size:11px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b131bf5;border-top:1px solid var(--line);z-index:10}.nav{max-width:700px;margin:auto;display:flex;justify-content:space-around;align-items:center;padding:7px}.nav button{background:none;border:0;color:#aab6c1;padding:5px 10px}.nav .add{background:var(--g);color:#071008;width:56px;height:56px;border-radius:50%;font-size:28px;margin-top:-24px}
+dialog{width:min(520px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:20px;background:#101820;color:#fff;padding:0;box-shadow:0 30px 90px #000}.modal{padding:20px;max-height:90vh;overflow:auto}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#091119;color:#fff;border:1px solid var(--line);border-radius:11px;padding:11px}.field textarea{min-height:75px}.modalBtns{display:flex;gap:8px;margin-top:15px}.modalBtns button{flex:1;padding:11px;border:0;border-radius:11px}.save{background:var(--g);font-weight:800}.cancel{background:#202e3b;color:#fff}.chart{height:190px;display:flex;align-items:end;gap:6px;padding-top:10px}.col{flex:1;text-align:center}.col i{display:block;background:var(--b);border-radius:7px 7px 0 0;min-height:2px}.col small{font-size:9px;color:var(--muted)}
+.toast{position:fixed;top:15px;left:50%;transform:translate(-50%,-30px);opacity:0;background:#172631;border:1px solid var(--line);border-radius:12px;padding:11px 16px;transition:.2s;z-index:20}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(3,1fr)}.scoot{font-size:55px}.odo{font-size:39px}.brand{font-size:21px}}@media(max-width:430px){.scoot{display:none}.select{max-width:125px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<button class="icon" data-action="menu">☰</button>
+<div class="brand">🛵 مدير الاسكوتر<small>نسخة تشغيل مستقلة</small></div>
+<select id="scooters" class="select"></select>
+</header>
+
+<section class="hero">
+<div><div class="muted">العداد الرئيسي</div><div class="odo"><b id="odo">0</b> <span>كم</span></div><div class="muted" id="updated">آخر تحديث: —</div>
+<div class="actions2"><button class="btn primary" data-action="odo">✎ تعديل العداد</button><button class="btn dark" data-action="newScooter">＋ اسكوتر</button></div></div><div class="scoot">🛵</div>
+</section>
+
+<section class="grid">
+<div class="card"><div class="head"><div class="ico">🛢️</div><div><h3>زيت الماطور</h3><div class="muted">كل <b id="eiTxt">800</b> كم</div></div></div><div id="er" class="remain green">متبقي —</div><div class="meta"><span>التغيير القادم: <b id="enext">—</b> كم</span><span id="ep">0%</span></div><div class="bar"><div id="ef" class="fill fg"></div></div><div class="meta"><span id="el">آخر تغيير زيت الماطور: 0 كم</span><button class="pill" data-action="engineOil">✓ تم تغيير الزيت</button></div></div>
+<div class="card"><div class="head"><div class="ico">⚙️</div><div><h3>زيت الفتيس</h3><div class="muted">كل <b id="giTxt">2500</b> كم</div></div></div><div id="gr" class="remain purple">متبقي —</div><div class="meta"><span>التغيير القادم: <b id="gnext">—</b> كم</span><span id="gp">0%</span></div><div class="bar"><div id="gf" class="fill fp"></div></div><div class="meta"><span id="gl">آخر تغيير زيت الفتيس: 0 كم</span><button class="pill" data-action="gearOil">✓ تم تغيير الزيت</button></div></div>
+</section>
+
+<section class="stats">
+<div class="card stat"><div class="muted">الكيلومترات</div><div class="num green" id="km">0 كم</div></div>
+<div class="card stat"><div class="muted">دخل اليوم</div><div class="num" id="inc">0 ج.م</div></div>
+<div class="card stat"><div class="muted">مصروف اليوم</div><div class="num red" id="exp">0 ج.م</div></div>
+<div class="card stat"><div class="muted">صافي اليوم</div><div class="num green" id="net">0 ج.م</div></div>
+</section>
+
+<section class="quick">
+<button class="q" data-action="income">💰<b></b><small>إضافة دخل</small></button>
+<button class="q" data-action="expense">💸<b></b><small>إضافة مصروف</small></button>
+<button class="q" data-action="fuel">⛽<b></b><small>بنزين</small></button>
+<button class="q" data-action="service">🔧<b></b><small>صيانة</small></button>
+<button class="q" data-action="reports">📊<b></b><small>تقارير</small></button>
+<button class="q" data-action="settings">⚙️<b></b><small>إعدادات</small></button>
+</section>
+
+<section class="card panel"><h3>🚨 التنبيهات</h3><div id="alerts"></div></section>
+<section class="card panel"><h3>📝 آخر العمليات</h3><div id="history"></div></section>
+</div>
+
+<div class="bottom"><div class="nav">
+<button data-action="home">🏠<br><small>الرئيسية</small></button>
+<button data-action="reports">📊<br><small>التقارير</small></button>
+<button class="add" data-action="income">＋</button>
+<button data-action="settings">⚙️<br><small>الإعدادات</small></button>
+<button data-action="backup">💾<br><small>نسخة</small></button>
+</div></div>
+
+<dialog id="dlg"><div id="modal" class="modal"></div></dialog>
+<input id="file" type="file" accept=".json" hidden>
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY="scooter_manager_working_v1";
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+const fresh=()=>({id:uid(),name:"الاسكوتر الرئيسي",odo:0,engineLast:0,gearLast:0,engineInterval:800,gearInterval:2500,custom:[],income:[],expense:[],fuel:[],history:[],updated:null});
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){state=null}
+if(!state||!Array.isArray(state.scooters)||!state.scooters.length){let s=fresh();state={active:s.id,scooters:[s]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function s(){return state.scooters.find(x=>x.id===state.active)||state.scooters[0]}
+function fmt(n){return Number(n||0).toLocaleString("ar-EG")}
+function time(){return new Date().toISOString()}
+function dt(t){return new Date(t).toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"})}
+function toast(t){let x=$("toast");x.textContent=t;x.classList.add("on");setTimeout(()=>x.classList.remove("on"),2200)}
+function addHist(title,detail,icon){let x=s();x.history.unshift({title,detail,icon,time:time()});x.history=x.history.slice(0,30)}
+function sumToday(a){let d=new Date().toDateString();return a.filter(x=>new Date(x.time).toDateString()===d).reduce((v,x)=>v+Number(x.amount||0),0)}
+function maint(x,last,interval){
+  const odo=Math.max(0,Number(x.odo)||0);
+  const base=Math.max(0,Number(last)||0);
+  const gap=Math.max(1,Number(interval)||1);
+  const next=base+gap;
+  const delta=next-odo;
+  const overdue=delta<=0;
+  const remain=Math.max(0,delta);
+  const used=Math.max(0,odo-base);
+  const p=Math.min(100,Math.max(0,Math.round(used/gap*100)));
+  return {used,remain,p,next,overdue};
+}
+function syncOilMeters(){
+  const x=s();
+  x.odo=Math.max(0,Number(x.odo)||0);
+  x.engineLast=Number.isFinite(Number(x.engineLast)) && Number(x.engineLast)>=0 ? Number(x.engineLast) : x.odo;
+  x.gearLast=Number.isFinite(Number(x.gearLast)) && Number(x.gearLast)>=0 ? Number(x.gearLast) : x.odo;
+  x.engineInterval=Math.max(1,Number(x.engineInterval)||800);
+  x.gearInterval=Math.max(1,Number(x.gearInterval)||2500);
+}
+function render(){
+syncOilMeters();
+let x=s();
+$("scooters").innerHTML=state.scooters.map(a=>`<option value="${a.id}" ${a.id===x.id?"selected":""}>${a.name}</option>`).join("");
+$("odo").textContent=fmt(x.odo);$("updated").textContent="آخر تحديث: "+(x.updated?dt(x.updated):"—");
+$("eiTxt").textContent=fmt(x.engineInterval);$("giTxt").textContent=fmt(x.gearInterval);
+paint("e",maint(x,x.engineLast,x.engineInterval),x.engineLast);paint("g",maint(x,x.gearLast,x.gearInterval),x.gearLast);
+$("km").textContent=fmt(x.odo)+" كم";
+let i=sumToday(x.income),e=sumToday(x.expense);$("inc").textContent=fmt(i)+" ج.م";$("exp").textContent=fmt(e)+" ج.م";$("net").textContent=fmt(i-e)+" ج.م";
+let alerts=[];
+[["🛢️ زيت الماطور",maint(x,x.engineLast,x.engineInterval)],["⚙️ زيت الفتيس",maint(x,x.gearLast,x.gearInterval)]].forEach(a=>alerts.push(a[1].remain<=0?`<div class="notice bad">${a[0]} — <b>مستحقة الآن</b></div>`:a[1].remain<150?`<div class="notice">${a[0]} — متبقي ${fmt(a[1].remain)} كم</div>`:`<div class="notice ok">${a[0]} — متبقي ${fmt(a[1].remain)} كم</div>`));
+x.custom.forEach(c=>{let m=maint(x,c.last,c.interval);if(m.remain<=0)alerts.push(`<div class="notice bad">🔧 ${c.name} — مستحقة الآن</div>`);else if(m.remain<=c.alert)alerts.push(`<div class="notice">🔧 ${c.name} — متبقي ${fmt(m.remain)} كم</div>`)});
+$("alerts").innerHTML=alerts.join("");
+$("history").innerHTML=x.history.length?x.history.map(h=>`<div class="row"><div>${h.icon} <b>${h.title}</b><br><span class="muted">${h.detail||""} — ${dt(h.time)}</span></div><span class="pill">عملية</span></div>`).join(""):`<div class="muted">لا توجد عمليات بعد.</div>`;
+save()
+}
+function paint(p,m,last){
+  const isEngine=p==="e";
+  const r=$(isEngine?"er":"gr"),f=$(isEngine?"ef":"gf");
+  const l=$(isEngine?"el":"gl"),pct=$(isEngine?"ep":"gp");
+  const n=$(isEngine?"enext":"gnext");
+  const label=isEngine?"زيت الماطور":"زيت الفتيس";
+  if(m.overdue){
+    r.textContent="⚠️ حان وقت تغيير "+label;
+    r.className="remain red";
+  }else if(m.remain<=200){
+    r.textContent="⚠️ قرب موعد تغيير "+label+" — متبقي "+fmt(m.remain)+" كم";
+    r.className="remain red";
+  }else{
+    r.textContent="متبقي "+fmt(m.remain)+" كم";
+    r.className="remain "+(isEngine?"green":"purple");
+  }
+  f.style.width=m.p+"%";
+  f.className="fill "+(m.overdue?"fr":isEngine?"fg":"fp");
+  l.textContent="آخر تغيير "+label+": "+fmt(last)+" كم";
+  pct.textContent=m.p+"%";
+  n.textContent=fmt(m.next);
+}
+function modal(title,body,fn){
+$("modal").innerHTML=`<h2>${title}</h2>${body}<div class="modalBtns"><button class="cancel" id="mc">إلغاء</button><button class="save" id="ms">حفظ</button></div>`;
+$("mc").onclick=()=>$("dlg").close();$("ms").onclick=()=>{try{let ok=fn();if(ok!==false){$("dlg").close();render()}}catch(e){console.error(e);toast("حدث خطأ، راجع البيانات")}};$("dlg").showModal()
+}
+function money(type,title,icon){
+modal(title,`<div class="field"><label>المبلغ (ج.م)</label><input id="amount" type="number" min="0"></div><div class="field"><label>البيان</label><input id="note" placeholder="مثال: توصيل أو بنزين"></div>`,()=>{let a=Number($("amount").value);if(!Number.isFinite(a)||a<=0){toast("أدخل مبلغًا صحيحًا");return false}s()[type].push({amount:a,note:$("note").value,time:time()});addHist(title,$("note").value+" — "+fmt(a)+" ج.م",icon);toast("تم الحفظ")})
+}
+function oilChange(kind){let x=s(),isEngine=kind==="engine",name=isEngine?"زيت الماطور":"زيت الفتيس",icon=isEngine?"🛢️":"⚙️";if(confirm("تأكيد تغيير "+name+" عند "+fmt(x.odo)+" كم؟")){if(isEngine)x.engineLast=Math.max(0,Number(x.odo)||0);else x.gearLast=Math.max(0,Number(x.odo)||0);x.updated=time();addHist("تغيير "+name,"تم بدء دورة جديدة من "+fmt(x.odo)+" كم",icon);save();render();toast("تم تسجيل تغيير "+name)}}
+function action(a){
+let x=s();
+if(a==="engineOil"){oilChange("engine");return}
+if(a==="gearOil"){oilChange("gear");return}
+if(a==="menu"){toast("يمكنك اختيار الاسكوتر من أعلى الشاشة");return}
+if(a==="home"){scrollTo({top:0,behavior:"smooth"});return}
+if(a==="odo"){modal("تعديل العداد",`<div class="field"><label>القراءة الجديدة (كم)</label><input id="on" type="number" min="${x.odo}" value="${x.odo}"></div><div class="notice">كل تغيير للعداد يحدّث مؤشرات زيت الماطور والفتيس تلقائيًا.</div>`,()=>{let n=Number($("on").value);if(!Number.isFinite(n)||n<x.odo){toast("لا يمكن إنقاص العداد هنا");return false}let old=x.odo;x.odo=n;x.updated=time();syncOilMeters();addHist("تحديث العداد",`من ${fmt(old)} إلى ${fmt(n)} كم — تم تحديث عدادَي الزيت تلقائيًا`,"🛵");save();render();toast("تم تحديث العداد وتحديث زيت الماطور والفتيس تلقائيًا")});return}
+if(a==="income"){money("income","إضافة دخل","💰");return}
+if(a==="expense"){money("expense","إضافة مصروف","💸");return}
+if(a==="fuel"){modal("تسجيل بنزين",`<div class="field"><label>اللترات</label><input id="lit" type="number" min="0" step=".01"></div><div class="field"><label>سعر اللتر</label><input id="pr" type="number" min="0" step=".01"></div><div class="field"><label>التكلفة الكلية (اختياري)</label><input id="fc" type="number" min="0" step=".01"></div>`,()=>{let l=Number($("lit").value),p=Number($("pr").value),c=Number($("fc").value)||l*p;if(l<=0||c<=0){toast("أدخل بيانات البنزين");return false}x.fuel.push({liters:l,price:p,cost:c,odo:x.odo,time:time()});x.expense.push({amount:c,note:"بنزين",time:time()});addHist("تموين بنزين",`${l} لتر — ${fmt(c)} ج.م`,"⛽");toast("تم تسجيل البنزين")});return}
+if(a==="service"){modal("تسجيل صيانة",`<div class="field"><label>نوع الصيانة</label><select id="st"><option value="engine">🛢️ زيت الماطور</option><option value="gear">⚙️ زيت الفتيس</option>${x.custom.map(c=>`<option value="c:${c.id}">🔧 ${c.name}</option>`).join("")}<option value="other">🔧 صيانة أخرى</option></select></div><div class="field"><label>التكلفة</label><input id="sc" type="number" min="0"></div><div class="field"><label>ملاحظات</label><textarea id="sn"></textarea></div>`,()=>{let t=$("st").value,c=Number($("sc").value)||0;if(t==="engine")x.engineLast=x.odo;else if(t==="gear")x.gearLast=x.odo;else if(t.startsWith("c:")){let z=x.custom.find(q=>q.id===t.slice(2));if(z)z.last=x.odo}if(c)x.expense.push({amount:c,note:"صيانة",time:time()});addHist("تسجيل صيانة",`${$("sn").value||t} — ${fmt(x.odo)} كم`,"🔧");toast("تم تسجيل الصيانة")});return}
+if(a==="newScooter"){modal("إضافة اسكوتر",`<div class="field"><label>اسم الاسكوتر</label><input id="nn" value="اسكوتر جديد"></div><div class="field"><label>العداد</label><input id="no" type="number" min="0" value="0"></div>`,()=>{let n=$("nn").value.trim()||"اسكوتر جديد",s2=fresh();s2.name=n;s2.odo=Math.max(0,Number($("no").value)||0);s2.engineLast=s2.odo;s2.gearLast=s2.odo;state.scooters.push(s2);state.active=s2.id;toast("تمت إضافة الاسكوتر")});return}
+if(a==="settings"){settings();return}
+if(a==="reports"){reports();return}
+if(a==="backup"){backup();return}
+}
+function settings(){
+let x=s();
+modal("الإعدادات",`<div class="field"><label>اسم الاسكوتر</label><input id="sname" value="${x.name}"></div><div class="field"><label>زيت الماطور كل كم</label><input id="sei" type="number" min="1" value="${x.engineInterval}"></div><div class="field"><label>زيت الفتيس كل كم</label><input id="sgi" type="number" min="1" value="${x.gearInterval}"></div><div class="field"><label>تصحيح العداد المباشر</label><input id="sodo" type="number" min="0" value="${x.odo}"></div><div class="notice ok">حساب زيت الفتيس يعتمد على: آخر تغيير + 2500 كم − العداد الرئيسي. عند انتهاء المدة يظهر "حان وقت التغيير" بدل أي رقم سالب.</div><button class="btn dark" id="repairGear" style="width:100%;margin:6px 0">🔧 تصحيح بداية دورة زيت الفتيس</button><hr><h3>الصيانات المخصصة</h3><div id="cl">${x.custom.map(c=>`<div class="row"><div>🔧 ${c.name}<br><span class="muted">كل ${fmt(c.interval)} كم — تنبيه ${fmt(c.alert)} كم</span></div><button class="btn dark" data-del="${c.id}">حذف</button></div>`).join("")||'<span class="muted">لا توجد</span>'}</div><button class="btn dark" id="addCustom" style="width:100%;margin-top:10px">＋ إضافة صيانة مخصصة</button>`,()=>{x.name=$("sname").value.trim()||"اسكوتر";x.engineInterval=Math.max(1,Number($("sei").value)||800);x.gearInterval=Math.max(1,Number($("sgi").value)||2500);x.odo=Math.max(0,Number($("sodo").value)||0);x.updated=time();syncOilMeters();addHist("تحديث الإعدادات",`العداد ${fmt(x.odo)} كم — تم تحديث عدادَي الزيت تلقائيًا`,"⚙️");toast("تم حفظ الإعدادات")});
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{x.custom=x.custom.filter(c=>c.id!==b.dataset.del);save();$("dlg").close();render();toast("تم حذف الصيانة")});
+$("repairGear").onclick=()=>{x.gearLast=x.odo;x.updated=time();addHist("تصحيح دورة زيت الفتيس","بدأت الدورة من العداد الرئيسي "+fmt(x.odo)+" كم","⚙️");save();$("dlg").close();render();toast("تم تصحيح عداد زيت الفتيس من العداد الرئيسي")};
+$("addCustom").onclick=()=>{ $("dlg").close(); modal("إضافة صيانة مخصصة",`<div class="field"><label>اسم الصيانة</label><input id="cn"></div><div class="field"><label>الفترة بالكم</label><input id="ci" type="number" min="1" value="5000"></div><div class="field"><label>التنبيه قبل</label><input id="ca" type="number" min="0" value="300"></div>`,()=>{let n=$("cn").value.trim(),i=Number($("ci").value),a=Number($("ca").value);if(!n||i<=0){toast("أدخل البيانات");return false}x.custom.push({id:uid(),name:n,interval:i,alert:Math.max(0,a),last:x.odo});toast("تمت إضافة الصيانة");setTimeout(settings,80)})}
+}
+function reports(){
+let x=s(),inc=x.income.reduce((a,b)=>a+b.amount,0),exp=x.expense.reduce((a,b)=>a+b.amount,0),fuel=x.fuel.reduce((a,b)=>a+b.cost,0),days=[];
+for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toDateString(),v=x.income.filter(q=>new Date(q.time).toDateString()===k).reduce((a,b)=>a+b.amount,0)-x.expense.filter(q=>new Date(q.time).toDateString()===k).reduce((a,b)=>a+b.amount,0);days.push({n:d.toLocaleDateString("ar-EG",{weekday:"short"}),v:Math.max(0,v)})}
+let max=Math.max(1,...days.map(d=>d.v));
+modal("التقارير",`<div class="row"><span>إجمالي الدخل</span><b class="green">${fmt(inc)} ج.م</b></div><div class="row"><span>إجمالي المصروف</span><b class="red">${fmt(exp)} ج.م</b></div><div class="row"><span>صافي الربح</span><b>${fmt(inc-exp)} ج.م</b></div><div class="row"><span>إجمالي البنزين</span><b>${fmt(fuel)} ج.م</b></div><h3>صافي آخر 7 أيام</h3><div class="chart">${days.map(d=>`<div class="col"><span class="muted">${fmt(d.v)}</span><i style="height:${Math.max(2,d.v/max*145)}px"></i><small>${d.n}</small></div>`).join("")}</div>`,()=>{})
+}
+function backup(){
+$("modal").innerHTML=`<h2>النسخ الاحتياطي</h2><div class="notice ok">يمكنك حفظ كل البيانات في ملف واستعادتها لاحقًا.</div><button class="btn primary" id="export" style="width:100%;margin:6px 0">⬇️ تصدير نسخة</button><button class="btn dark" id="import" style="width:100%;margin:6px 0">⬆️ استعادة نسخة</button><button class="btn dark" id="closeB" style="width:100%;margin-top:8px">إغلاق</button>`;
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="scooter-manager-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),500);toast("تم تصدير النسخة")};
+$("import").onclick=()=>$("file").click();$("closeB").onclick=()=>$("dlg").close();$("dlg").showModal()
+}
+$("file").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let z=JSON.parse(r.result);if(!z.scooters||!Array.isArray(z.scooters))throw 0;state=z;if(!state.active)state.active=state.scooters[0].id;save();render();toast("تمت الاستعادة بنجاح")}catch(err){toast("ملف النسخة غير صالح")}};r.readAsText(f);e.target.value=""}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b)action(b.dataset.action)});
+$("scooters").addEventListener("change",e=>{state.active=e.target.value;render()});
+window.addEventListener("error",e=>{console.error(e.error||e.message);toast("حدث خطأ غير متوقع")});
+function verifyApp(){let x=s();return !!(x&&Number.isFinite(x.odo)&&x.engineInterval>0&&x.gearInterval>0&&typeof x.engineLast==="number"&&typeof x.gearLast==="number"&&$("enext")&&$("gnext")&&$("el")&&$("gl"))}
+render();
+function testGearOil(){
+  const x=s();
+  const old=x.odo,xlast=x.gearLast;
+  x.odo=10000;x.gearLast=10000;
+  const m=maint(x,x.gearLast,2500);
+  const ok=m.next===12500&&m.remain===2500&&!m.overdue;
+  x.odo=12500;
+  const m2=maint(x,x.gearLast,2500);
+  const ok2=m2.next===12500&&m2.remain===0&&m2.overdue;
+  x.odo=13000;
+  const m3=maint(x,x.gearLast,2500);
+  const ok3=m3.remain===0&&m3.overdue;
+  x.odo=old;x.gearLast=xlast;
+  return ok&&ok2&&ok3;
+}
+window.testGearOil=testGearOil;
+window.verifyApp=verifyApp;
+})();
+</script>
+</body>
+</html>
